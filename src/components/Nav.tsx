@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { profile } from "@/data/site";
 
 const links = [
@@ -11,9 +14,29 @@ const links = [
 ];
 
 export function Nav() {
+  // transparent at the very top; frosted glass once the page scrolls under it
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="fixed inset-x-0 top-0 z-40 mix-blend-difference">
-      <nav className="mx-auto flex h-16 max-w-[1600px] items-center justify-between px-5 md:px-10">
+    <header
+      className={`fixed inset-x-0 top-0 z-40 transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        scrolled ? "px-3 pt-3 md:px-6" : "px-0 pt-0"
+      }`}
+    >
+      <nav
+        className={`mx-auto flex max-w-[1600px] items-center justify-between border px-5 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:px-10 ${
+          scrolled
+            ? "h-14 rounded-2xl border-white/10 bg-[#0b0e10]/55 shadow-[0_8px_32px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl backdrop-saturate-150"
+            : "h-16 rounded-none border-transparent bg-transparent"
+        }`}
+      >
         <Link href="/" className="font-mono text-xs uppercase tracking-[0.3em] text-white">
           {profile.name}
         </Link>

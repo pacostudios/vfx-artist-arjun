@@ -1,5 +1,6 @@
 import { artstation, personalProjects, type PersonalProject } from "@/data/site";
 import { Frame } from "../Frame";
+import { Parallax } from "../Parallax";
 import { Reveal } from "../Reveal";
 import { SectionLabel } from "../SectionLabel";
 
@@ -7,7 +8,9 @@ function Card({ p }: { p: PersonalProject }) {
   return (
     <a href={p.url} target="_blank" rel="noopener noreferrer" className="group relative block overflow-hidden">
       <div className="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]">
-        <Frame media={p.image} ratio="4/3" sizes="(min-width: 768px) 50vw, 100vw" />
+        <Parallax>
+          <Frame media={p.image} ratio="4/3" sizes="(min-width: 768px) 50vw, 100vw" />
+        </Parallax>
       </div>
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/0 to-black/0 opacity-80 transition-opacity duration-500 group-hover:opacity-100" />
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 md:p-5">

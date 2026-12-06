@@ -1,5 +1,7 @@
 import { path, profile, skills, tools } from "@/data/site";
 import { Frame } from "../Frame";
+import { Parallax } from "../Parallax";
+import { TextReveal } from "../TextReveal";
 import { HeartbeatDot } from "../HeartbeatDot";
 import { Reveal } from "../Reveal";
 import { SectionLabel } from "../SectionLabel";
@@ -11,15 +13,15 @@ export function About() {
 
       <div className="grid gap-16 md:grid-cols-12">
         <Reveal className="md:col-span-4">
-          <Frame media={profile.portrait} ratio="4/5" hint="/public/portrait.jpg" sizes="(min-width: 768px) 33vw, 100vw" />
+          <Parallax>
+            <Frame media={profile.portrait} ratio="4/5" hint="/public/portrait.jpg" sizes="(min-width: 768px) 33vw, 100vw" />
+          </Parallax>
         </Reveal>
 
         <div className="md:col-span-7 md:col-start-6">
-          <Reveal>
-            <p className="text-3xl leading-tight tracking-tight md:text-5xl">
-              {profile.tagline}
-            </p>
-          </Reveal>
+          <TextReveal as="p" by="lines" className="text-3xl leading-tight tracking-tight md:text-5xl">
+            {profile.tagline}
+          </TextReveal>
           <Reveal delay={0.1}>
             <div className="mt-10 space-y-5 text-fg/70 md:text-lg">
               {profile.bio.map((p) => (

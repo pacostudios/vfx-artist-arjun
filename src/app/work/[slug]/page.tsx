@@ -3,8 +3,10 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { profile, projects } from "@/data/site";
+import { Parallax } from "@/components/Parallax";
 import { Frame } from "@/components/Frame";
 import { Reveal } from "@/components/Reveal";
+import { TextReveal } from "@/components/TextReveal";
 import { BeforeAfter } from "@/components/work/BeforeAfter";
 import { PassViewer } from "@/components/work/PassViewer";
 import { Contact } from "@/components/home/Contact";
@@ -44,9 +46,9 @@ async function ProjectContent({ params }: { params: PageProps<"/work/[slug]">["p
           ← All work
         </Link>
 
-        <Reveal>
-          <h1 className="mt-10 text-5xl font-semibold tracking-tight md:text-8xl">{p.title}</h1>
-        </Reveal>
+        <TextReveal as="h1" by="chars" start="top 95%" className="mt-10 text-5xl font-semibold tracking-tight md:text-8xl">
+          {p.title}
+        </TextReveal>
 
         <Reveal delay={0.1}>
           <dl className="mt-10 grid grid-cols-2 gap-6 border-y border-line py-6 font-mono text-xs uppercase tracking-[0.15em] md:grid-cols-4">
@@ -66,7 +68,9 @@ async function ProjectContent({ params }: { params: PageProps<"/work/[slug]">["p
       </div>
 
       <Reveal className="mx-auto mt-12 max-w-[1600px] px-5 md:px-10">
-        <Frame media={p.cover} priority hint={`/public/work/${p.slug}/cover.jpg`} />
+        <Parallax amount={6}>
+          <Frame media={p.cover} priority hint={`/public/work/${p.slug}/cover.jpg`} />
+        </Parallax>
       </Reveal>
 
       <div className="mx-auto grid max-w-[1600px] gap-12 px-5 py-24 md:grid-cols-12 md:px-10">

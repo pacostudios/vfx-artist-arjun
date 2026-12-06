@@ -1,5 +1,6 @@
 import { profile } from "@/data/site";
 import { Reveal } from "../Reveal";
+import { TextReveal } from "../TextReveal";
 
 export function Contact() {
   const links = [
@@ -18,9 +19,9 @@ export function Contact() {
       <div className="relative mx-auto max-w-[1600px] px-5 pb-10 pt-32 md:px-10">
         <Reveal>
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">04 — Contact</p>
-          <h2 className="mt-6 text-5xl font-semibold tracking-tight md:text-8xl">
+          <TextReveal as="h2" by="words" delay={0.2} className="mt-6 text-5xl font-semibold tracking-tight md:text-8xl">
             Let&apos;s light <span className="font-serif font-normal italic">your next shot.</span>
-          </h2>
+          </TextReveal>
           <a
             href={`mailto:${profile.email}`}
             className="mt-10 inline-block border-b border-accent pb-1 text-xl transition hover:text-accent md:text-3xl"

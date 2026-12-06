@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
+import { ScrollTrigger } from "@/lib/gsap";
 
 export function SmoothScroll() {
   const lenisRef = useRef<Lenis | null>(null);
@@ -13,7 +14,9 @@ export function SmoothScroll() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const lenis = new Lenis({
       autoRaf: true,
-      anchors: { offset: -72 },
+      // Sections start exactly at the top of the screen: each has 128px of top padding,
+      // which clears the nav (68px), so no extra offset; one would show the previous section.
+      anchors: true,
       lerp: 0.07,
       wheelMultiplier: 0.9,
       smoothWheel: true,
@@ -22,6 +25,8 @@ export function SmoothScroll() {
       stopInertiaOnNavigate: true,
     });
     lenisRef.current = lenis;
+    // keep GSAP ScrollTrigger in step with Lenis's smoothed scroll position
+    lenis.on("scroll", ScrollTrigger.update);
     const onPop = () => (backForward.current = true);
     window.addEventListener("popstate", onPop);
     return () => {
@@ -40,6 +45,8 @@ export function SmoothScroll() {
       return;
     }
     if (!window.location.hash) lenis.scrollTo(0, { immediate: true, force: true });
+    // new page = new layout: recalculate trigger positions
+    requestAnimationFrame(() => ScrollTrigger.refresh());
   }, [pathname]);
 
   return null;
