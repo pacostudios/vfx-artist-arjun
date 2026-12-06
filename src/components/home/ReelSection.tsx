@@ -11,7 +11,7 @@ export function ReelSection() {
 
   return (
     <section id="reel" className="relative mx-auto max-w-[1600px] px-5 pt-32 md:px-10">
-      <SectionLabel index="00">Demo reel</SectionLabel>
+      <SectionLabel index="01">Demo reel</SectionLabel>
 
       <Reveal>
         <div className="relative">

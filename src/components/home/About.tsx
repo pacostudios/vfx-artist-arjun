@@ -1,12 +1,13 @@
 import { path, profile, skills, tools } from "@/data/site";
 import { Frame } from "../Frame";
+import { HeartbeatDot } from "../HeartbeatDot";
 import { Reveal } from "../Reveal";
 import { SectionLabel } from "../SectionLabel";
 
 export function About() {
   return (
     <section id="about" className="mx-auto max-w-[1600px] px-5 py-32 md:px-10">
-      <SectionLabel index="02">About</SectionLabel>
+      <SectionLabel index="00">About</SectionLabel>
 
       <div className="grid gap-16 md:grid-cols-12">
         <Reveal className="md:col-span-4">
@@ -29,12 +30,19 @@ export function About() {
 
           {/* Career path */}
           <Reveal delay={0.15}>
-            <ol className="relative mt-16 space-y-10 border-l border-line pl-8">
+            <ol className="relative mt-16 space-y-10 pl-8">
               {path.map((step, i) => (
                 <li key={step.where} className="relative">
-                  <span
-                    className={`absolute -left-[37px] top-1.5 h-2.5 w-2.5 rounded-full ${i === 0 ? "bg-accent shadow-[0_0_16px_4px_rgba(0,180,216,0.6)]" : "bg-muted/60"}`}
-                  />
+                  {/* connector to the next dot; none after the last item */}
+                  {i < path.length - 1 && (
+                    <span className="absolute -left-8 top-[11px] h-[calc(100%+2.5rem)] w-px bg-line" aria-hidden />
+                  )}
+                  {i === 0 ? (
+                    // current role: beating dot with a ripple on each beat
+                    <HeartbeatDot className="absolute! -left-[37px] top-1.5 h-2.5 w-2.5" />
+                  ) : (
+                    <span className="absolute -left-[37px] top-1.5 h-2.5 w-2.5 rounded-full bg-muted/60" />
+                  )}
                   <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">{step.when}</p>
                   <p className="mt-1 text-xl font-medium">
                     {step.what} <span className="text-muted">— {step.where}</span>

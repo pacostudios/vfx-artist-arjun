@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif, Lexend } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { CursorLight } from "@/components/CursorLight";
@@ -8,6 +8,7 @@ import { profile } from "@/data/site";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const lexend = Lexend({ variable: "--font-lexend", subsets: ["latin"] });
 const serif = Instrument_Serif({
   variable: "--font-serif",
   subsets: ["latin"],
@@ -24,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${serif.variable} antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${serif.variable} ${lexend.variable} antialiased`}
     >
       <body className="min-h-screen">
         <SmoothScroll />

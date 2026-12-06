@@ -2,10 +2,11 @@ import Link from "next/link";
 import { profile } from "@/data/site";
 
 const links = [
+  { href: "/#about", label: "About" },
   { href: "/#reel", label: "Reel" },
   { href: "/#work", label: "Work" },
+  { href: "/#personal", label: "Personal" },
   // { href: "/#credits", label: "Credits" }, // filmography hidden
-  { href: "/#about", label: "About" },
   { href: "/#contact", label: "Contact" },
 ];
 

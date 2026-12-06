@@ -1,21 +1,13 @@
 import { filmography } from "@/data/site";
 import { Reveal } from "../Reveal";
 import { SectionLabel } from "../SectionLabel";
+import { TitleMarquee } from "./TitleMarquee";
 
 export function Credits() {
   const titles = filmography.map((f) => f.title);
   return (
     <section id="credits" className="py-32">
-      {/* scrolling title strip */}
-      <div className="relative mb-24 overflow-hidden border-y border-line py-6" aria-hidden>
-        <div className="flex w-max animate-[marquee_40s_linear_infinite] gap-12 whitespace-nowrap motion-reduce:animate-none">
-          {[...titles, ...titles].map((t, i) => (
-            <span key={i} className="font-serif text-4xl italic text-fg/80 md:text-6xl">
-              {t} <span className="not-italic text-accent">✦</span>
-            </span>
-          ))}
-        </div>
-      </div>
+      <TitleMarquee titles={titles} className="mb-24" />
 
       <div className="mx-auto max-w-[1600px] px-5 md:px-10">
         <SectionLabel index="02">Filmography</SectionLabel>

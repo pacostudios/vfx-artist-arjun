@@ -48,7 +48,7 @@ export const profile = {
   linkedin: "https://linkedin.com/in/arjun-js",
   artstation: "https://artstation.com/arjooon",
   cv: "/Arjun_JS_Lighting Artist_CV.pdf",
-  portrait: { src: undefined, alt: "Portrait of Arjun JS" } as Media,
+  portrait: { src: "/profile.webp", alt: "Portrait of Arjun JS" } as Media,
   // TODO: confirm with Arjun — headline on the About section.
   tagline: "I shape light so the story reads before anyone notices how.",
   intro:
@@ -297,5 +297,38 @@ export const projects: Project[] = [
     ],
     cover: { src: "/dreams.webp", alt: "LEGO DREAMZZZ — frame" },
     gallery: [],
+  },
+];
+
+/**
+ * Personal projects (from ArtStation): the 4 shown on the home page.
+ * Everything else lives on ArtStation, linked from the section's button.
+ * Images: save each cover into /public/personal/ and set image.src, e.g. "/personal/robot.webp".
+ * url: the project's ArtStation page, e.g. "https://www.artstation.com/artwork/AbC123".
+ */
+export type PersonalProject = { title: string; url: string; image: Media };
+
+export const artstation = "https://www.artstation.com/arjooon";
+
+export const personalProjects: PersonalProject[] = [
+  {
+    title: "Environment Lighting | Unreal Engine 5",
+    url: "https://www.artstation.com/artwork/XaPqGy",
+    image: { src: "/personal/Environment Lighting.webp", alt: "Environment Lighting — Unreal Engine 5" },
+  },
+  {
+    title: "K A T A N A",
+    url: "https://www.artstation.com/artwork/VJVxmZ",
+    image: { src: "/personal/datana.webp", alt: "K A T A N A" },
+  },
+  {
+    title: "Apex Legends Wattson Heirloom",
+    url: "https://www.artstation.com/artwork/QXOeoL",
+    image: { src: "/personal/watson.webp", alt: "Apex Legends Wattson Heirloom" },
+  },
+  {
+    title: "Froggy | Houdini Groom",
+    url: "https://www.artstation.com/artwork/4NDaQ2",
+    image: { src: "/personal/frogy.webp", alt: "Froggy — Houdini groom" },
   },
 ];
