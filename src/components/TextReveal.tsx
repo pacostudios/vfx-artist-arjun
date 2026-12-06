@@ -21,6 +21,8 @@ const STAGGER: Record<By, number> = { lines: 0.12, words: 0.06, chars: 0.025 };
 /**
  * Text that rises out of a mask as it scrolls into view (GSAP SplitText + ScrollTrigger).
  * Hidden by CSS (.text-reveal) until split, so there is no flash of the final text.
+ * When the reveal finishes the element gets `.is-revealed` (hook for follow-up CSS
+ * animations) and the masks are opened so glows / shadows are not clipped.
  */
 export function TextReveal({ children, as: Tag = "div", className = "", by = "lines", delay = 0, start = "top 85%" }: Props) {
   const ref = useRef<HTMLElement>(null);
@@ -31,6 +33,7 @@ export function TextReveal({ children, as: Tag = "div", className = "", by = "li
       if (!el) return;
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
+        let played = false;
         const split = SplitText.create(el, {
           type: by === "chars" ? "words,chars" : by === "words" ? "words" : "lines",
           mask: by,
@@ -38,6 +41,11 @@ export function TextReveal({ children, as: Tag = "div", className = "", by = "li
           autoSplit: true,
           onSplit(self) {
             gsap.set(el, { visibility: "visible" });
+            // re-split after it already played (font load / resize): stay revealed
+            if (played) {
+              gsap.set(self.masks, { overflow: "visible" });
+              return;
+            }
             return gsap.from(self[by], {
               yPercent: 110,
               duration: by === "chars" ? 0.9 : 1.1,
@@ -45,6 +53,11 @@ export function TextReveal({ children, as: Tag = "div", className = "", by = "li
               stagger: STAGGER[by],
               delay,
               scrollTrigger: { trigger: el, start, once: true },
+              onComplete() {
+                played = true;
+                gsap.set(self.masks, { overflow: "visible" });
+                el.classList.add("is-revealed");
+              },
             });
           },
         });
@@ -53,6 +66,7 @@ export function TextReveal({ children, as: Tag = "div", className = "", by = "li
       // reduced motion: just show the text
       mm.add("(prefers-reduced-motion: reduce)", () => {
         gsap.set(el, { visibility: "visible" });
+        el.classList.add("is-revealed");
       });
     },
     { scope: ref, dependencies: [by, delay, start] },

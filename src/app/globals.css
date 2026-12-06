@@ -19,6 +19,7 @@
   --font-mono: var(--font-geist-mono);
   --font-serif: var(--font-serif);
   --font-display: var(--font-lexend);
+  --font-script: var(--font-arizonia);
 }
 
 html {
@@ -109,6 +110,39 @@ html.lenis body {
 /* GSAP text reveals: hidden until split so the final text never flashes */
 @media (prefers-reduced-motion: no-preference) {
   .text-reveal { visibility: hidden; }
+}
+
+/* "light up": rises in unlit, strikes on, then keeps blinking like an old neon sign.
+   Starts when the TextReveal around it finishes (.is-revealed). */
+.light-up {
+  --neon-on-color: #e3f8ff;
+  --neon-on-glow: 0 0 12px rgba(0, 180, 216, 0.9), 0 0 40px rgba(0, 180, 216, 0.55), 0 0 90px rgba(0, 180, 216, 0.3);
+  --neon-dim-glow: 0 0 6px rgba(0, 180, 216, 0.45), 0 0 18px rgba(0, 180, 216, 0.2);
+  --neon-off-color: rgba(230, 237, 240, 0.3);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .text-reveal .light-up { color: var(--neon-off-color); }
+  .is-revealed .light-up {
+    animation: neon-strike 1.3s linear 0.1s both, neon-blink 6s linear 1.4s infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .light-up { color: var(--neon-on-color); text-shadow: var(--neon-on-glow); }
+}
+/* first switch-on: a few failed strikes, then it catches */
+@keyframes neon-strike {
+  0%, 7%, 13%, 22%, 26%, 40% { color: var(--neon-off-color); text-shadow: none; }
+  8%, 12%, 23%, 25% { color: var(--neon-on-color); text-shadow: var(--neon-on-glow); }
+  48%, 100% { color: var(--neon-on-color); text-shadow: var(--neon-on-glow); }
+}
+/* the loop: mostly lit, with irregular sputters (sharp because the stops are close together) */
+@keyframes neon-blink {
+  0%, 18%, 19.6%, 21%, 55%, 56.6%, 74%, 76%, 77.5%, 100% { color: var(--neon-on-color); text-shadow: var(--neon-on-glow); }
+  18.4%, 19.2% { color: var(--neon-off-color); text-shadow: none; }
+  20.2% { color: rgba(227, 248, 255, 0.7); text-shadow: var(--neon-dim-glow); }
+  55.6% { color: var(--neon-off-color); text-shadow: none; }
+  74.6%, 75.4% { color: rgba(227, 248, 255, 0.6); text-shadow: var(--neon-dim-glow); }
+  76.6% { color: var(--neon-off-color); text-shadow: none; }
 }
 
 /* Heartbeat: a "lub-dub" double pulse, then rest */

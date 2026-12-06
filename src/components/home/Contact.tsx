@@ -20,7 +20,7 @@ export function Contact() {
         <Reveal>
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">Contact</p>
           <TextReveal as="h2" by="words" delay={0.2} className="mt-6 text-5xl font-semibold tracking-tight md:text-8xl">
-            Let&apos;s light <span className="font-serif font-normal italic">your next shot.</span>
+            Let&apos;s <span className="light-up">light up</span> <span className="font-script text-[1.15em] font-normal tracking-normal">your next shot.</span>
           </TextReveal>
           <a
             href={`mailto:${profile.email}`}

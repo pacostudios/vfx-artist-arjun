@@ -50,7 +50,7 @@ export function WorkList() {
               className="group grid grid-cols-12 items-baseline gap-4 py-7 transition-colors md:py-10"
             >
               <span className="col-span-2 font-mono text-xs text-muted md:col-span-1">{String(i + 1).padStart(2, "0")}</span>
-              <span className="col-span-10 text-3xl font-medium tracking-tight transition-all duration-500 group-hover:translate-x-3 group-hover:text-accent md:col-span-6 md:text-6xl">
+              <span className="col-span-10 font-display text-3xl font-normal tracking-tight transition-all duration-500 group-hover:translate-x-3 group-hover:text-accent md:col-span-6 md:text-6xl">
                 {p.title}
               </span>
               <span className="col-span-8 col-start-3 font-mono text-xs uppercase tracking-[0.15em] text-muted md:col-span-3 md:col-start-auto">

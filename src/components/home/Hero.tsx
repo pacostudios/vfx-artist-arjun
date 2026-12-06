@@ -4,6 +4,13 @@ import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 import { useRef } from "react";
 import { profile, tools } from "@/data/site";
 
+// Name reveal timing (seconds). Everything else in the hero waits for the name.
+const NAME_START = 0.4;
+const LETTER_GAP = 0.12;
+const LETTER_FADE = 2.4; // opacity
+const LETTER_FOCUS = 3.2; // blur clearing + slight rise
+const REST_AFTER = 1.2; // how long after the last letter starts before the rest of the hero comes in
+
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
@@ -12,6 +19,8 @@ export function Hero() {
   const lift = useTransform(scrollYProgress, [0, 1], ["0%", "-25%"]);
 
   const letters = profile.name.toUpperCase().split("");
+  // when the rest of the hero comes in: shortly after the last letter has started to focus
+  const nameDone = NAME_START + (letters.length - 1) * LETTER_GAP + REST_AFTER;
 
   return (
     <section ref={ref} className="relative h-[100svh] min-h-[600px] overflow-hidden">
@@ -41,22 +50,29 @@ export function Hero() {
       >
         <motion.p
           className="mb-6 font-mono text-xs uppercase tracking-[0.3em] text-accent"
-          initial={reduce ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.2, duration: 1 }}
+          initial={reduce ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: nameDone, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
         >
           {profile.role} · 3D &amp; VFX
         </motion.p>
 
         <h1 className="flex flex-wrap text-[18vw] font-semibold leading-[0.82] tracking-[-0.04em] md:text-[15vw]" aria-label={profile.name}>
           {letters.map((ch, i) => (
+            // blur-in reveal: each letter focuses out of a soft blur. Opacity settles first
+            // and the blur clears more slowly, with a long gentle ease and overlapping letters,
+            // so it reads as one smooth wave rather than letters popping in.
             <motion.span
               key={i}
               aria-hidden
-              className={ch === " " ? "w-[0.25em]" : ""}
-              initial={reduce ? false : { opacity: 0, filter: "blur(12px) brightness(0)" }}
-              animate={{ opacity: 1, filter: "blur(0px) brightness(1)" }}
-              transition={{ delay: 0.3 + i * 0.07, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+              className={ch === " " ? "w-[0.25em]" : "inline-block will-change-[filter,opacity,transform]"}
+              initial={reduce ? false : { opacity: 0, filter: "blur(14px)", y: "0.06em" }}
+              animate={{ opacity: 1, filter: "blur(0px)", y: "0em" }}
+              transition={{
+                opacity: { delay: NAME_START + i * LETTER_GAP, duration: LETTER_FADE, ease: [0.33, 1, 0.68, 1] },
+                filter: { delay: NAME_START + i * LETTER_GAP, duration: LETTER_FOCUS, ease: [0.22, 1, 0.36, 1] },
+                y: { delay: NAME_START + i * LETTER_GAP, duration: LETTER_FOCUS, ease: [0.22, 1, 0.36, 1] },
+              }}
             >
               {ch}
             </motion.span>
@@ -67,7 +83,7 @@ export function Hero() {
           className="mt-8 flex flex-col justify-between gap-6 md:flex-row md:items-end"
           initial={reduce ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.1, duration: 1 }}
+          transition={{ delay: nameDone + 0.15, duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
         >
           <p className="max-w-md text-base text-fg/70 md:text-lg">{profile.intro}</p>
           <div className="flex flex-col items-start gap-4 md:items-end">
