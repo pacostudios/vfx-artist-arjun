@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { projects } from "@/data/site";
 import { Frame } from "../Frame";
 import { SectionLabel } from "../SectionLabel";
@@ -13,12 +13,27 @@ export function WorkList() {
   const y = useMotionValue(0);
   const sx = useSpring(x, { stiffness: 220, damping: 26 });
   const sy = useSpring(y, { stiffness: 220, damping: 26 });
+  const listRef = useRef<HTMLUListElement>(null);
+
+  // Scrolling moves the list out from under a still cursor without firing
+  // pointerleave, which left the fixed preview floating over other sections.
+  // On every scroll, check what is actually under the cursor.
+  useEffect(() => {
+    if (active === null) return;
+    const onScroll = () => {
+      const el = document.elementFromPoint(x.get(), y.get());
+      if (!el || !listRef.current?.contains(el)) setActive(null);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [active, x, y]);
 
   return (
     <section id="work" className="relative mx-auto max-w-[1600px] px-5 py-32 md:px-10">
-      <SectionLabel index="01">Selected work</SectionLabel>
+      <SectionLabel index="01">Production WORKS</SectionLabel>
 
       <ul
+        ref={listRef}
         className="border-t border-line"
         onPointerMove={(e) => {
           x.set(e.clientX);
@@ -31,6 +46,7 @@ export function WorkList() {
             <Link
               href={`/work/${p.slug}`}
               onPointerEnter={() => setActive(i)}
+              onClick={() => setActive(null)}
               className="group grid grid-cols-12 items-baseline gap-4 py-7 transition-colors md:py-10"
             >
               <span className="col-span-2 font-mono text-xs text-muted md:col-span-1">{String(i + 1).padStart(2, "0")}</span>

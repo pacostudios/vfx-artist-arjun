@@ -95,13 +95,15 @@ async function ProjectContent({ params }: { params: PageProps<"/work/[slug]">["p
         </section>
       )}
 
-      <section className="mx-auto grid max-w-[1600px] gap-4 px-5 pb-32 md:grid-cols-2 md:px-10">
-        {p.gallery.map((m, i) => (
-          <Reveal key={i} delay={(i % 2) * 0.1} className={i % 3 === 0 ? "md:col-span-2" : ""}>
-            <Frame media={m} sizes={i % 3 === 0 ? "100vw" : "50vw"} />
-          </Reveal>
-        ))}
-      </section>
+      {p.gallery.length > 0 && (
+        <section className="mx-auto grid max-w-[1600px] gap-4 px-5 pb-32 md:grid-cols-2 md:px-10">
+          {p.gallery.map((m, i) => (
+            <Reveal key={i} delay={(i % 2) * 0.1} className={i % 3 === 0 ? "md:col-span-2" : ""}>
+              <Frame media={m} sizes={i % 3 === 0 ? "100vw" : "50vw"} />
+            </Reveal>
+          ))}
+        </section>
+      )}
 
       <Link
         href={`/work/${next.slug}`}

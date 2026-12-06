@@ -2,8 +2,7 @@
 
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
-import { profile, reel, tools } from "@/data/site";
-import { ReelButton } from "../Reel";
+import { profile, tools } from "@/data/site";
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -16,30 +15,18 @@ export function Hero() {
 
   return (
     <section ref={ref} className="relative h-[100svh] min-h-[600px] overflow-hidden">
-      {/* Background: reel loop if provided, otherwise a drifting light rig */}
+      {/* Background: drifting light rig */}
       <div className="absolute inset-0">
-        {reel.loop ? (
-          <video
-            className="h-full w-full object-cover"
-            src={reel.loop}
-            poster={reel.poster}
-            autoPlay
-            muted
-            loop
-            playsInline
+        <div className="absolute inset-0">
+          <div
+            className="drift absolute -inset-[20%]"
+            style={{ background: "radial-gradient(40% 45% at 30% 35%, rgba(0,180,216,0.35), transparent 70%)" }}
           />
-        ) : (
-          <div className="absolute inset-0">
-            <div
-              className="drift absolute -inset-[20%]"
-              style={{ background: "radial-gradient(40% 45% at 30% 35%, rgba(0,180,216,0.35), transparent 70%)" }}
-            />
-            <div
-              className="drift-slow absolute -inset-[20%]"
-              style={{ background: "radial-gradient(30% 35% at 75% 70%, rgba(255,200,150,0.12), transparent 70%)" }}
-            />
-          </div>
-        )}
+          <div
+            className="drift-slow absolute -inset-[20%]"
+            style={{ background: "radial-gradient(30% 35% at 75% 70%, rgba(255,200,150,0.12), transparent 70%)" }}
+          />
+        </div>
         <div className="absolute inset-0 bg-gradient-to-b from-bg/30 via-transparent to-bg" />
         <motion.div className="absolute inset-0 bg-bg" style={{ opacity: dim }} />
       </div>
@@ -84,14 +71,6 @@ export function Hero() {
         >
           <p className="max-w-md text-base text-fg/70 md:text-lg">{profile.intro}</p>
           <div className="flex flex-col items-start gap-4 md:items-end">
-            <ReelButton className="group flex items-center gap-4 text-left">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-bg transition group-hover:scale-110">
-                <svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden>
-                  <path d="M0 0l14 8-14 8z" />
-                </svg>
-              </span>
-              <span className="font-mono text-xs uppercase tracking-[0.2em]">Play demo reel</span>
-            </ReelButton>
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">{tools.slice(0, 4).join(" · ")}</p>
           </div>
         </motion.div>

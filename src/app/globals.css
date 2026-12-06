@@ -47,6 +47,12 @@ html.lenis body {
 .lenis.lenis-stopped {
   overflow: hidden;
 }
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
 
 /* Film grain over everything */
 .grain {
