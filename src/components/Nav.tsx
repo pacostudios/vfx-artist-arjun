@@ -37,7 +37,17 @@ export function Nav() {
             : "h-16 rounded-none border-transparent bg-transparent"
         }`}
       >
-        <Link href="/" className="font-mono text-xs uppercase tracking-[0.3em] text-white">
+        <Link
+          href="/"
+          onClick={(e) => {
+            // Intentionally a full refresh (not client navigation), landing at the top:
+            // scroll to 0 first so the browser restores 0, and drop any #section.
+            e.preventDefault();
+            window.scrollTo(0, 0);
+            window.location.assign(new URL("/", window.location.origin).href);
+          }}
+          className="font-mono text-xs uppercase tracking-[0.3em] text-white"
+        >
           {profile.name}
         </Link>
         <div className="flex items-center gap-5 md:gap-8">

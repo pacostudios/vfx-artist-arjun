@@ -30,7 +30,7 @@ export function WorkList() {
 
   return (
     <section id="work" className="relative mx-auto max-w-[1600px] px-5 py-32 md:px-10">
-      <SectionLabel index="02">Production WORKS</SectionLabel>
+      <SectionLabel>Production WORKS</SectionLabel>
 
       <ul
         ref={listRef}

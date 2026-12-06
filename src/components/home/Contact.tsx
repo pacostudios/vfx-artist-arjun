@@ -18,7 +18,7 @@ export function Contact() {
       />
       <div className="relative mx-auto max-w-[1600px] px-5 pb-10 pt-32 md:px-10">
         <Reveal>
-          <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">04 — Contact</p>
+          <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">Contact</p>
           <TextReveal as="h2" by="words" delay={0.2} className="mt-6 text-5xl font-semibold tracking-tight md:text-8xl">
             Let&apos;s light <span className="font-serif font-normal italic">your next shot.</span>
           </TextReveal>

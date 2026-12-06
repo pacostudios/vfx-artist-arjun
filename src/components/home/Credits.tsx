@@ -10,7 +10,7 @@ export function Credits() {
       <TitleMarquee titles={titles} className="mb-24" />
 
       <div className="mx-auto max-w-[1600px] px-5 md:px-10">
-        <SectionLabel index="02">Filmography</SectionLabel>
+        <SectionLabel>Filmography</SectionLabel>
         <Reveal>
           <table className="w-full text-left">
             <thead className="sr-only">

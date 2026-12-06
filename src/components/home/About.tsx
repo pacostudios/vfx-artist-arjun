@@ -8,8 +8,8 @@ import { SectionLabel } from "../SectionLabel";
 
 export function About() {
   return (
-    <section id="about" className="mx-auto max-w-[1600px] px-5 py-32 md:px-10">
-      <SectionLabel index="00">About</SectionLabel>
+    <section id="about" className="-scroll-mt-10 mx-auto max-w-[1600px] px-5 py-32 md:px-10">
+      <SectionLabel>About</SectionLabel>
 
       <div className="grid gap-16 md:grid-cols-12">
         <Reveal className="md:col-span-4">

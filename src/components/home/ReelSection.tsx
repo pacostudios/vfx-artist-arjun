@@ -10,8 +10,8 @@ export function ReelSection() {
   const src = embedUrl("player", false);
 
   return (
-    <section id="reel" className="relative mx-auto max-w-[1600px] px-5 pt-32 md:px-10">
-      <SectionLabel index="01">Demo reel</SectionLabel>
+    <section id="reel" className="-scroll-mt-24 relative mx-auto max-w-[1600px] px-5 pt-32 md:px-10">
+      <SectionLabel>Demo reel</SectionLabel>
 
       <Reveal>
         <div className="relative">

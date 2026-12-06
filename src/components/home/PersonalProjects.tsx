@@ -26,7 +26,7 @@ function Card({ p }: { p: PersonalProject }) {
 export function PersonalProjects() {
   return (
     <section id="personal" className="mx-auto max-w-[1600px] px-5 py-32 md:px-10">
-      <SectionLabel index="03">Personal projects</SectionLabel>
+      <SectionLabel>Personal projects</SectionLabel>
 
       <div className="grid gap-4 md:grid-cols-2">
         {personalProjects.slice(0, 4).map((p, i) => (
