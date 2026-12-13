@@ -13,6 +13,11 @@ export function ReelPlayer({ title, autoplay = false }: { title: string; autopla
   const [playing, setPlaying] = useState(autoplay);
   const src = embedUrl("player", autoplay);
   const isYouTube = Boolean(reel.youtubeId);
+  const watchUrl = reel.youtubeId
+    ? `https://www.youtube.com/watch?v=${reel.youtubeId}`
+    : reel.vimeoId
+      ? `https://vimeo.com/${reel.vimeoId}`
+      : null;
 
   // Keep the button in sync with the real player state (e.g. when the video ends).
   useEffect(() => {
@@ -89,6 +94,30 @@ export function ReelPlayer({ title, autoplay = false }: { title: string; autopla
           )}
         </span>
       </button>
+      {/* The click shield also covers the provider's logo (bottom-right). This link sits on
+          top of that spot so clicking the logo still opens the video on its own site. */}
+      {watchUrl && (
+        <a
+          href={watchUrl}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`Watch on ${isYouTube ? "YouTube" : "Vimeo"}`}
+          title={`Watch on ${isYouTube ? "YouTube" : "Vimeo"}`}
+          className="absolute bottom-0 right-0 h-16 w-44 rounded-tl-lg focus-visible:outline-2 focus-visible:outline-accent md:h-20 md:w-48"
+        />
+      )}
+      {/* Same for YouTube's "More videos" button, just left of the logo (shown on wider
+          players): it opens the channel's videos instead of the in-player panel. */}
+      {isYouTube && reel.channel && (
+        <a
+          href={reel.channel}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="More videos on YouTube"
+          title="More videos on YouTube"
+          className="absolute bottom-0 right-48 hidden h-20 w-40 rounded-t-lg focus-visible:outline-2 focus-visible:outline-accent md:block"
+        />
+      )}
     </>
   );
 }

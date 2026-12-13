@@ -162,3 +162,72 @@ html.lenis body {
   .heartbeat, .heartbeat-ring { animation: none; }
   .heartbeat-ring { opacity: 0; }
 }
+
+/* Scrollbar: thin dark track with a slim cyan-tinted thumb that brightens on hover */
+/* Firefox only: in Chrome these standard properties would override the ::-webkit-scrollbar styles below */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(var(--accent-rgb), 0.45) transparent;
+  }
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  border: 3px solid var(--bg);
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.55), rgba(var(--accent-rgb), 0.25));
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--accent-rgb), 0.85);
+  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.6);
+}
+::-webkit-scrollbar-corner {
+  background: var(--bg);
+}
+
+/* A point of light that travels around an element's border (minimized contact button) */
+@property --orbit-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.orbit-ring {
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 2.5px;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--orbit-angle),
+    transparent 0deg 230deg,
+    rgba(var(--accent-rgb), 0.15) 270deg,
+    rgba(var(--accent-rgb), 0.9) 335deg,
+    #e3f8ff 352deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: orbit 3.2s linear infinite;
+}
+/* blurred copy behind it, for the bloom */
+.orbit-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  filter: blur(6px);
+  opacity: 0.9;
+  pointer-events: none;
+}
+@keyframes orbit {
+  to { --orbit-angle: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring { animation: none; }
+}

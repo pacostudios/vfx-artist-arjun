@@ -55,8 +55,8 @@ export const profile = {
     "Production-focused 3D Artist (5+ years) specializing in lighting, asset creation, cfx, and tech anim  for animated series and features, with expertise in Maya, Houdini, Unreal Engine, and cross-department handoffs.",
   // TODO: replace with a short bio in Arjun's own voice.
   bio: [
-    "I started in tech anim and CFX at Zebu Animation Studios, fixing intersections, wrangling cloth and hair sims and getting shots clean enough for lighting to pick up.",
-    "Being that close to the lighting handoff for four years pulled me across it. Today I light shots at ZEBU Fx, optimising FX and light render passes for a VFX feature.",
+    "I started in Tech Anim and CFX, fixing intersections, wrangling cloth and hair simulations, and preparing shots for a seamless lighting handoff.",
+    "Working closely with lighting teams over four years gradually pulled me into the department. Today, I work as a VFX Lighting Artist, optimising FX and lighting render passes for a feature film.",
   ],
 };
 
@@ -66,8 +66,10 @@ export const profile = {
  *  - vimeoId:   the number from vimeo.com/<id>
  * `loop` is an optional short muted mp4 (in /public) used as the hero background.
  */
-export const reel: { youtubeId?: string; vimeoId?: string; loop?: string; poster?: string } = {
+export const reel: { youtubeId?: string; vimeoId?: string; channel?: string; loop?: string; poster?: string } = {
   youtubeId: "ANR5HfOLPhg",
+  // where the player's "More videos" spot leads
+  channel: "https://www.youtube.com/@arjoon-cgi/videos",
   vimeoId: undefined,
   loop: undefined,
   poster: undefined,

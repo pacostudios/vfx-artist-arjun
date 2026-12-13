@@ -4,6 +4,7 @@ import "./globals.css";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { CursorLight } from "@/components/CursorLight";
 import { Nav } from "@/components/Nav";
+import { FloatingActions } from "@/components/FloatingActions";
 import { profile } from "@/data/site";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="grain" aria-hidden />
         <Nav />
         {children}
+        <FloatingActions />
       </body>
     </html>
   );

@@ -29,11 +29,11 @@ export function Hero() {
         <div className="absolute inset-0">
           <div
             className="drift absolute -inset-[20%]"
-            style={{ background: "radial-gradient(40% 45% at 30% 35%, rgba(0,180,216,0.35), transparent 70%)" }}
+            style={{ background: "radial-gradient(42% 48% at 30% 35%, rgba(0,180,216,0.5), transparent 70%)" }}
           />
           <div
             className="drift-slow absolute -inset-[20%]"
-            style={{ background: "radial-gradient(30% 35% at 75% 70%, rgba(255,200,150,0.12), transparent 70%)" }}
+            style={{ background: "radial-gradient(36% 40% at 75% 70%, rgba(255,140,60,0.32), transparent 70%)" }}
           />
         </div>
         <div className="absolute inset-0 bg-gradient-to-b from-bg/30 via-transparent to-bg" />
@@ -54,7 +54,7 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: nameDone, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
         >
-          {profile.role} · 3D &amp; VFX
+          {profile.role} · CGI &amp; VFX
         </motion.p>
 
         <h1 className="flex flex-wrap text-[18vw] font-semibold leading-[0.82] tracking-[-0.04em] md:text-[15vw]" aria-label={profile.name}>
@@ -87,7 +87,7 @@ export function Hero() {
         >
           <p className="max-w-md text-base text-fg/70 md:text-lg">{profile.intro}</p>
           <div className="flex flex-col items-start gap-4 md:items-end">
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">{tools.slice(0, 4).join(" · ")}</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">{tools.slice(0, 5).join(" · ")}</p>
           </div>
         </motion.div>
       </motion.div>
