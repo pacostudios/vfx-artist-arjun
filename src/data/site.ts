@@ -93,7 +93,7 @@ export const path = [
     when: "Aug 2026 — Now",
     where: "ZEBU Fx",
     what: "Lighting Artist",
-    note: "Shot lighting for a VFX film; optimising FX and light render passes.",
+    note: "Shot lighting for VFX film, optimising FX and light render passes.",
   },
   {
     when: "2022 — Jul 2026",
