@@ -23,7 +23,7 @@ export function Frame({ media, ratio = "16/9", hint, className = "", priority, s
       style={{ aspectRatio: ratio }}
     >
       {media.src ? (
-        <Image src={media.src} alt={media.alt} fill priority={priority} sizes={sizes} className="object-cover" />
+        <Image src={media.src} alt={media.alt} fill priority={priority} sizes={sizes} className="object-cover" style={{ objectPosition: media.position }} />
       ) : (
         <Placeholder label={media.alt} ratio={ratio} hint={hint} />
       )}

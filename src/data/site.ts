@@ -6,6 +6,8 @@
  */
 
 export type Media = {
+  /** CSS object-position used when the image is cropped. */
+  position?: string;
   /** Path under /public, e.g. "/work/hanuman/final.jpg". Leave undefined for a placeholder. */
   src?: string;
   alt: string;
@@ -48,7 +50,7 @@ export const profile = {
   linkedin: "https://linkedin.com/in/arjun-js",
   artstation: "https://artstation.com/arjooon",
   cv: "/Arjun_JS_Lighting Artist_CV.pdf",
-  portrait: { src: "/profile.webp", alt: "Portrait of Arjun JS" } as Media,
+  portrait: { src: "/profile_v1.webp", alt: "Portrait of Arjun JS", position: "50% 25%" } as Media,
   // TODO: confirm with Arjun — headline on the About section.
   tagline: "I shape light so the story reads before anyone notices how.",
   intro:
