@@ -74,7 +74,8 @@ export function Hero() {
                 y: { delay: NAME_START + i * LETTER_GAP, duration: LETTER_FOCUS, ease: [0.22, 1, 0.36, 1] },
               }}
             >
-              {ch}
+              {/* separate element: the reveal above animates its own filter */}
+              <span className="glass-text">{ch}</span>
             </motion.span>
           ))}
         </h1>
