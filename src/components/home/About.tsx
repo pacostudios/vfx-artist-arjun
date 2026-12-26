@@ -1,4 +1,4 @@
-import { path, profile, skills, tools } from "@/data/site";
+import { education, path, profile, skills, tools } from "@/data/site";
 import { Frame } from "../Frame";
 import { Parallax } from "../Parallax";
 import { TextReveal } from "../TextReveal";
@@ -30,9 +30,10 @@ export function About() {
             </div>
           </Reveal>
 
-          {/* Career path */}
+          {/* Experience */}
           <Reveal delay={0.15}>
-            <ol className="relative mt-16 space-y-10 pl-8">
+            <h3 className="mt-16 mb-6 font-mono text-xs uppercase tracking-[0.2em] text-accent">Experience</h3>
+            <ol className="relative space-y-10 pl-8">
               {path.map((step, i) => (
                 <li key={step.where} className="relative">
                   {/* connector to the next dot; none after the last item */}
@@ -53,6 +54,17 @@ export function About() {
                 </li>
               ))}
             </ol>
+          </Reveal>
+
+          <Reveal delay={0.15}>
+            <h3 className="mt-16 mb-6 font-mono text-xs uppercase tracking-[0.2em] text-accent">Education</h3>
+            <ul className="space-y-4">
+              {education.map((e) => (
+                <li key={e.what} className="text-xl font-medium">
+                  {e.what} <span className="text-muted">— {e.where}</span>
+                </li>
+              ))}
+            </ul>
           </Reveal>
 
           <Reveal delay={0.2}>

@@ -101,13 +101,9 @@ export const path = [
     what: "Tech Anim · CFX Artist",
     note: "Character FX, shot finaling and technical art; Unreal shot builds and lighting-ready handoffs.",
   },
-  {
-    when: "Education",
-    where: "Vismayasmax Animations",
-    what: "Bachelor's in Animation & VFX",
-    note: "",
-  },
 ];
+
+export const education = [{ what: "Bachelor's in Animation & VFX", where: "Vismayasmax Animations" }];
 
 export const filmography = [
   { year: "2026", title: "Legend of Hanuman", role: "Unreal light shot build · Tech Anim · CFX · Asset optimisation" },
